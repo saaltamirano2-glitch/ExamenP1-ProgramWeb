@@ -1,0 +1,268 @@
+/* 🌙 styles.css - Tema oscuro moderno y estructurado */
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    background: #121212;
+    color: #e0e0e0;
+}
+
+/* ---------- ENCABEZADO ---------- */
+header {
+    background: linear-gradient(90deg, #10eaf2, #0d6efd);
+    color: #fff;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.header-img {
+    height: 60px;
+    width: auto;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* ---------- CONTENEDOR PRINCIPAL ---------- */
+.container {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    padding: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    flex: 1;
+    align-items: stretch;
+}
+
+/* ---------- SIDEBAR ---------- */
+.sidebar {
+    width: 220px;
+    background: #1e1e1e;
+    padding: 16px;
+    border-radius: 10px;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.4);
+    height: fit-content;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar a {
+    display: block;
+    color: #bbb;
+    text-decoration: none;
+    padding: 10px 12px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.sidebar a:hover {
+    background: #2a2a2a;
+    color: #fff;
+}
+
+/* ---------- MAIN ---------- */
+main {
+    flex: 1;
+    min-width: 750px;
+    background: #1a1a1a;
+    padding: 28px;
+    border-radius: 10px;
+    box-shadow: 0 0 14px rgba(0, 0, 0, 0.6);
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---------- FIELDSETS ---------- */
+form fieldset {
+    border: 1px solid #333;
+    padding: 16px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    background: #1e1e1e;
+}
+
+legend {
+    font-weight: bold;
+    padding: 0 8px;
+    color: #00b4d8;
+}
+
+/* ---------- LABELS E INPUTS ---------- */
+label {
+    display: block;
+    margin-top: 10px;
+    font-weight: 500;
+    color: #ccc;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="number"],
+select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 4px;
+    border: 1px solid #333;
+    border-radius: 6px;
+    background: #2a2a2a;
+    color: #fff;
+    transition: border-color 0.3s;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #00b4d8;
+}
+
+/* ---------- TABLA DE PRODUCTOS ---------- */
+.productos {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+}
+
+.productos th,
+.productos td {
+    border: 1px solid #333;
+    padding: 10px;
+    text-align: left;
+}
+
+.productos th {
+    background: #2a2a2a;
+    color: #00b4d8;
+    text-transform: uppercase;
+    font-size: 0.9em;
+    letter-spacing: 0.5px;
+}
+
+.productos td {
+    background: #1f1f1f;
+}
+
+/* ---------- BOTONES ---------- */
+button {
+    padding: 10px 16px;
+    border-radius: 6px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Botón principal */
+button[type="submit"] {
+    background: #0d6efd;
+    color: #fff;
+}
+
+button[type="submit"]:hover {
+    background: #0b5ed7;
+}
+
+/* Botón reset */
+button[type="reset"] {
+    background: #6c757d;
+    color: #fff;
+}
+
+button[type="reset"]:hover {
+    background: #5a6268;
+}
+
+/* Botón agregar producto */
+#agregarBtn {
+    margin-top: 10px;
+    background: #00b4d8;
+    color: #fff;
+    border-radius: 6px;
+    padding: 10px 18px;
+    font-size: 0.9em;
+    display: inline-block;
+}
+
+#agregarBtn:hover {
+    background: #0096c7;
+}
+
+/* Botón eliminar fila */
+button.eliminar {
+    background: transparent;
+    color: #ff4d6d;
+    font-size: 18px;
+    border: none;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+button.eliminar:hover {
+    color: #ff8096;
+}
+
+/* ---------- SECCIÓN BOTONES ---------- */
+.botones {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+    background: #1e1e1e;
+    color: #aaa;
+    padding: 14px 20px;
+    text-align: center;
+    width: 100%;
+    margin-top: auto;
+    border-top: 1px solid #222;
+    font-size: 0.9em;
+}
+
+footer p {
+    margin: 0;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 900px) {
+    .container {
+        flex-direction: column;
+        align-items: center;
+        padding: 16px;
+    }
+
+    .sidebar {
+        width: 90%;
+    }
+
+    main {
+        width: 100%;
+        max-width: 90%;
+    }
+
+    .productos th,
+    .productos td {
+        font-size: 0.9em;
+    }
+
+    #agregarBtn {
+        width: 100%;
+        text-align: center;
+    }
+}

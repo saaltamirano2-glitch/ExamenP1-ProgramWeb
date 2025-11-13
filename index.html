@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Tienda Anime - Compra</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <img src="img/AnimeLogo.png" alt="Tienda Anime" class="header-img">
+        <h1>Tienda Anime - Merchandising Oficial</h1>
+    </header>
+
+    <div class="container">
+        <nav class="sidebar">
+            <ul>
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#">Productos</a></li>
+                <li><a href="#">Ofertas</a></li>
+                <li><a href="#">Contacto</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <form id="compraForm" action="form.php" method="post" onsubmit="return validarFormulario()">
+                <fieldset>
+                    <legend>Datos del comprador</legend>
+
+                    <label for="cedula">Cédula</label>
+                    <input id="cedula" name="cedula" type="text" inputmode="numeric" pattern="\d+" maxlength="13"
+                        title="Sólo números" oninput="this.value=this.value.replace(/\D/g,'')">
+
+                    <label for="nombres">Apellidos y Nombres <span class="required">*</span></label>
+                    <input id="nombres" name="nombres" type="text" required>
+
+                    <label for="fecha">Fecha de compra <span class="required">*</span></label>
+                    <input id="fecha" name="fecha" type="date" required>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Productos</legend>
+
+                    <table class="productos" id="tablaProductos">
+                        <thead>
+                            <tr>
+                                <th>PRODUCTO</th>
+                                <th>CANTIDAD</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productosBody">
+                            <tr>
+                                <td>
+                                    <select name="producto[]" required>
+                                        <option value="">-- Seleccione --</option>
+                                        <option value="12.50">Camiseta</option>
+                                        <option value="8.75">Gorra</option>
+                                        <option value="15.00">Pantalón</option>
+                                        <option value="6.25">Bufanda</option>
+                                        <option value="10.00">Zapatos</option>
+                                    </select>
+                                </td>
+                                <td><input name="cantidad[]" type="number" min="1" step="1" value="1" required></td>
+                                <td><button type="button" class="eliminar" onclick="eliminarFila(this)">🗑️</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <button type="button" id="agregarBtn">+ Agregar producto</button>
+                </fieldset>
+
+                <div class="botones">
+                    <button type="submit">Procesar Compra</button>
+                    <button type="reset">Cancelar Compra</button>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <footer>
+        <p>Desarrollador: Said — Contacto: said@example.com</p>
+    </footer>
+
+    <script>
+        const productosBody = document.getElementById("productosBody");
+        const agregarBtn = document.getElementById("agregarBtn");
+
+        // Lista de productos (para evitar duplicar HTML)
+        const opciones = `
+      <option value="">-- Seleccione --</option>
+      <option value="12.50">Camiseta</option>
+      <option value="8.75">Gorra</option>
+      <option value="15.00">Pantalón</option>
+      <option value="6.25">Bufanda</option>
+      <option value="10.00">Zapatos</option>
+    `;
+
+        // Agregar nueva fila de producto
+        agregarBtn.addEventListener("click", () => {
+            const fila = document.createElement("tr");
+            fila.innerHTML = `
+        <td><select name="producto[]" required>${opciones}</select></td>
+        <td><input name="cantidad[]" type="number" min="1" step="1" value="1" required></td>
+        <td><button type="button" class="eliminar" onclick="eliminarFila(this)">🗑️</button></td>
+      `;
+            productosBody.appendChild(fila);
+        });
+
+        // Eliminar fila
+        function eliminarFila(btn) {
+            const filas = productosBody.querySelectorAll("tr");
+            if (filas.length > 1) {
+                btn.closest("tr").remove();
+            } else {
+                alert("Debe haber al menos un producto en la compra.");
+            }
+        }
+
+        // Validar formulario antes del envío
+        function validarFormulario() {
+            const selects = document.querySelectorAll('select[name="producto[]"]');
+            const cantidades = document.querySelectorAll('input[name="cantidad[]"]');
+
+            for (let i = 0; i < selects.length; i++) {
+                if (!selects[i].value) {
+                    alert(`Seleccione un producto en la fila ${i + 1}.`);
+                    return false;
+                }
+                if (cantidades[i].value <= 0) {
+                    alert(`Ingrese una cantidad válida en la fila ${i + 1}.`);
+                    return false;
+                }
+            }
+            return true;
+        }
+    </script>
+</body>
+
+</html>
